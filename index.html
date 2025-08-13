@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Car Listings - Home</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+  <nav>
+    <button id="menuToggle" aria-label="Toggle navigation">
+    &#9776; <!-- hamburger icon -->
+  </button>
+    <ul class="nav-list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="listings.html">Listings</a></li>
+      <li><a href="add-listing.html">Add Listing</a></li>
+      <li><a href="my-listings.html">My Listings</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+  <main>
+    <div>
+  <h1>Welcome to Skay Car Listings!</h1>
+    <p>Your one-stop place to buy and sell cars.</p>
+    <p>Use the navigation bar to browse listings, add your cars, or log in.</p>
+</div>
+    <section id="quick-search-section">
+  <h2>Find Your Next Car</h2>
+  <form id="quickSearchForm">
+    <input type="text" id="quickSearchInput" placeholder="Search by make, model, or location..." />
+    <button type="submit">Search</button>
+  </form>
+</section>
+
+
+
+<section id="featured-cars-section">
+  <h2>Featured Cars</h2>
+  <div id="featuredCarsContainer" class="featured-cars"></div>
+</section>
+
+    
+  </main>
+  <footer id="footer"></footer>
+
+
+
+  <script>
+  fetch('footer.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('footer').innerHTML = data;
+    })
+    .catch(error => {
+      console.error('Error loading footer:', error);
+    });
+</script>
+<script src="home.js"></script>
+<script src="navbar.js"></script>
+<script src="hamburger.js"></script>
+<script>document.addEventListener("DOMContentLoaded", () => {
+  const menuToggle = document.getElementById("menuToggle");
+  const navList = document.querySelector(".nav-list");
+
+  menuToggle.addEventListener("click", () => {
+    navList.classList.toggle("collapsed");
+  });
+});
+</script>
+
+
+
+</body>
+</html>

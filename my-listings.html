@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Listings</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header>
+    <nav>
+      <button id="menuToggle" aria-label="Toggle navigation">
+    &#9776; <!-- hamburger icon -->
+  </button>
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="listings.html">Listings</a></li>
+        <li><a href="add-listing.html">Add Listing</a></li>
+        <li><a href="my-listings.html" class="active">My Listings</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1 style="text-align: center; margin-top: 20px;">My Car Listings</h1>
+    <div id="myListingsContainer" class="listings-grid" style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); padding: 20px;">
+      <!-- My listings will load here -->
+    </div>
+  </main>
+
+  <script src="my-listings.js"></script>
+  <script src="hamburger.js"></script>
+  <script>
+  fetch('footer.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('footer').innerHTML = data;
+    })
+    .catch(error => {
+      console.error('Error loading footer:', error);
+    });
+</script>
+<script src="navbar.js"></script>
+<script>document.addEventListener("DOMContentLoaded", () => {
+  const menuToggle = document.getElementById("menuToggle");
+  const navList = document.querySelector(".nav-list");
+
+  menuToggle.addEventListener("click", () => {
+    navList.classList.toggle("collapsed");
+  });
+});
+</script>
+
+
+  <footer id="footer"></footer>
+</body>
+</html>

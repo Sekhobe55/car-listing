@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Add Car Listing</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav>
+      <button id="menuToggle" aria-label="Toggle navigation">
+    &#9776; <!-- hamburger icon -->
+  </button>
+      <ul class="nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="listings.html">Listings</a></li>
+        <li><a href="add-listing.html">Add Listing</a></li>
+        <li><a href="my-listings.html">My Listings</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Add a New Car Listing</h1>
+    <form id="addListingForm">
+      <label for="make">Make:</label><br />
+      <input type="text" id="make" name="make" required /><br /><br />
+
+      <label for="model">Model:</label><br />
+      <input type="text" id="model" name="model" required /><br /><br />
+
+      <label for="year">Year:</label><br />
+      <input type="number" id="year" name="year" min="1900" max="2099" required /><br /><br />
+
+      <label for="price">Price:</label><br />
+      <input type="text" id="price" name="price" required /><br /><br />
+
+      <label for="location">Location:</label><br />
+      <input type="text" id="location" name="location" required /><br /><br />
+
+      <label for="imageUrl">Image URL:</label><br />
+      <input type="text" id="imageUrl" name="imageUrl" placeholder="e.g. assets/car4.jpg" required /><br /><br />
+
+      <label for="description">Description:</label><br />
+      <textarea id="description" name="description" rows="4" required></textarea><br /><br />
+
+      <button type="submit">Add Listing</button>
+    </form>
+    
+
+  </main>
+
+  <script src="scripts.js"></script>
+  <script src="add-listing.js"></script>
+  <script>
+  fetch('footer.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('footer').innerHTML = data;
+    })
+    .catch(error => {
+      console.error('Error loading footer:', error);
+    });
+</script>
+<script src="navbar.js"></script>
+<script src="hamburger.js"></script>
+<script>document.addEventListener("DOMContentLoaded", () => {
+  const menuToggle = document.getElementById("menuToggle");
+  const navList = document.querySelector(".nav-list");
+
+  menuToggle.addEventListener("click", () => {
+    navList.classList.toggle("collapsed");
+  });
+});
+</script>
+
+
+<footer id="footer"></footer>
+</body>
+</html>
